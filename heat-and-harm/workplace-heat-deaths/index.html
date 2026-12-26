@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A hot attic, farm field, kitchen, roof: How Michigan workplace heat turns deadly — Heat &amp; Harm — Planet Detroit</title>
+<meta name="description" content="Planet Detroit traced the deaths of four Michigan workers MIOSHA recognizes as heat-related, and the gaps in how the state counts workplace heat deaths.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A hot attic, farm field, kitchen, roof: How Michigan workplace heat turns deadly">
+<meta property="og:description" content="Planet Detroit traced the deaths of four Michigan workers MIOSHA recognizes as heat-related, and the gaps in how the state counts workplace heat deaths.">
+<meta property="og:url" content="https://deepdives.planetdetroit.org/heat-and-harm/workplace-heat-deaths/">
+<meta property="og:image" content="https://deepdives.planetdetroit.org/heat-and-harm/workplace-heat-deaths/website.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://deepdives.planetdetroit.org/heat-and-harm/workplace-heat-deaths/">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5QQJ9SVV07"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5QQJ9SVV07');
+</script>
+<style>
+/* ============================================================
+   PLANET DETROIT — BRAND TOKENS
+   Core palette from style guide, with warm investigation accent
+   ============================================================ */
+:root {
+  /* Brand colors */
+  --pd-blue: #2982C4;
+  --pd-orange: #EA5A39;
+  --pd-red: #DD3333;
+  --pd-body: #111111;
+  --pd-secondary: #515151;
+  --pd-dark-bg: #333333;
+  --pd-top-bar: #4A4A4A;
+  --pd-light-bg: #F0F0F0;
+  --pd-border: #CCCCCC;
+  --pd-white: #FFFFFF;
+
+  /* Investigation accent — warm tint from illustration, used sparingly */
+  --inv-warm: #C85A2A;
+  --inv-warm-light: #FDF2EC;
+
+  /* Typography — per style guide */
+  --font-headline: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+  --font-body: georgia, garamond, "Times New Roman", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+
+  /* Layout */
+  --max-text: 900px;
+  --max-wide: 1100px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--pd-white);
+  color: var(--pd-body);
+  line-height: 1.6;
+  font-size: 20px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (max-width: 600px) { body { font-size: 18px; } }
+
+a { color: var(--pd-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============ PROGRESS BAR ============ */
+.progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 3px;
+  background: var(--pd-blue);
+  z-index: 1001; width: 0%;
+  transition: width 50ms linear;
+}
+
+/* ============ STICKY NAV ============ */
+.sticky-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(51, 51, 51, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.6rem 1.5rem;
+  transform: translateY(-100%);
+  transition: transform 0.35s ease;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sticky-nav.visible { transform: translateY(0); }
+.sticky-nav__logo img { height: 28px; width: auto; }
+.sticky-nav__title {
+  font-family: var(--font-headline);
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--pd-white);
+}
+.sticky-nav__series {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+.sticky-nav__series a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+}
+.sticky-nav__series a:hover { color: var(--pd-white); }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; background: var(--pd-dark-bg);
+}
+.hero__illustration {
+  position: absolute; inset: 0; z-index: 1;
+}
+.hero__illustration img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 30%;
+  opacity: 0.88;
+}
+.hero__gradient {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(to bottom,
+    rgba(51,51,51,0) 0%, rgba(51,51,51,0.1) 35%,
+    rgba(51,51,51,0.65) 65%, rgba(51,51,51,0.95) 100%);
+}
+.hero__content {
+  position: relative; z-index: 3;
+  padding: 4rem 2rem 3rem;
+  max-width: var(--max-wide); margin: 0 auto; width: 100%;
+}
+.hero__logo {
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeSlideUp 0.8s ease forwards 0.2s;
+}
+.hero__logo img { height: 36px; width: auto; }
+.hero__label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--pd-white); background: var(--pd-blue);
+  display: inline-block; padding: 0.25em 0.6em; border-radius: 4px;
+  margin-bottom: 1rem;
+  opacity: 0; animation: fadeSlideUp 0.8s ease forwards 0.4s;
+}
+.hero__title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700; line-height: 1.15;
+  color: var(--pd-white);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeSlideUp 0.8s ease forwards 0.5s;
+}
+.hero__deck {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 1.55;
+  color: rgba(255,255,255,0.8);
+  max-width: 620px; margin-bottom: 2rem;
+  opacity: 0; animation: fadeSlideUp 0.8s ease forwards 0.7s;
+}
+.hero__meta {
+  display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;
+  font-family: var(--font-ui); font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  opacity: 0; animation: fadeSlideUp 0.8s ease forwards 0.9s;
+  padding-bottom: 2rem;
+}
+.hero__meta a { color: var(--pd-white); background: var(--pd-blue); padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.85rem; font-weight: 700; }
+.hero__scroll-cue {
+  position: absolute; bottom: 1.5rem; left: 50%;
+  transform: translateX(-50%); z-index: 4;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 1.5s, bounce 2s ease infinite 2.5s;
+}
+.hero__scroll-cue svg {
+  width: 26px; height: 26px;
+  stroke: rgba(255,255,255,0.35); fill: none; stroke-width: 2;
+}
+
+/* ============ TEXT SECTIONS ============ */
+.article { position: relative; }
+.text-section {
+  max-width: var(--max-text); margin: 0 auto; padding: 2.5rem 2rem;
+}
+.text-section > p {
+  margin-bottom: 1.4rem;
+  font-size: 1.3rem; color: var(--pd-body); line-height: 1.6;
+}
+.text-section > p:last-child { margin-bottom: 0; }
+.text-section--drop-cap p:first-of-type::first-letter {
+  font-family: var(--font-headline);
+  font-size: 3.4em; float: left; line-height: 0.8;
+  margin: 0.06em 0.1em 0 0;
+  color: var(--pd-body); font-weight: 700;
+}
+
+/* ============ PULLQUOTE (floating) ============ */
+.pullquote {
+  float: right;
+  width: 38%;
+  margin: 0.5rem 0 1.5rem 2.5rem;
+  padding: 0;
+}
+.pullquote--left {
+  float: left;
+  margin: 0.5rem 2.5rem 1.5rem 0;
+}
+.pullquote__inner {
+  border-left: 3px solid var(--pd-blue);
+  padding-left: 1.5rem;
+}
+.pullquote__text {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.4; color: var(--pd-body); font-style: italic;
+}
+.pullquote__attr {
+  margin-top: 0.75rem; font-family: var(--font-ui);
+  font-size: 0.78rem; font-weight: 600; color: var(--pd-secondary);
+}
+
+/* ============ SECTION HEADERS ============ */
+.section-header {
+  position: relative; padding: 4rem 2rem 2rem;
+  max-width: var(--max-wide); margin: 0 auto;
+}
+.section-header__rule {
+  width: 50px; height: 3px; background: var(--pd-blue); margin-bottom: 1.25rem;
+}
+.section-header__title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700; line-height: 1.2;
+  color: var(--pd-body); max-width: 700px;
+}
+
+/* ============ PHOTOS ============ */
+.photo-full {
+  position: relative; width: 100%;
+  max-width: var(--max-wide); margin: 2.5rem auto; overflow: hidden;
+}
+.photo-full img { width: 100%; display: block; }
+.photo-full__caption {
+  padding: 0.75rem 2rem;
+  color: var(--pd-secondary); font-family: var(--font-ui);
+  font-size: 0.78rem; font-style: italic;
+  border-bottom: 1px solid var(--pd-border);
+}
+
+/* ============ STAT BAND ============ */
+.stat-band {
+  background: var(--pd-white); padding: 3.5rem 2rem; margin: 2.5rem 0;
+}
+.stat-band__inner {
+  max-width: var(--max-wide); margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.stat-card {
+  text-align: left;
+  background: var(--pd-white);
+  border: 1px solid var(--pd-border);
+  border-top: 4px solid var(--pd-blue);
+  border-radius: 6px;
+  padding: 1.75rem 1.5rem;
+}
+.stat-card__number {
+  font-family: var(--font-headline);
+  font-size: clamp(2.4rem, 5vw, 3.2rem); font-weight: 700;
+  color: var(--pd-blue); line-height: 1.1; margin-bottom: 0.6rem;
+}
+.stat-card__label {
+  font-family: var(--font-ui); font-size: 0.95rem;
+  color: var(--pd-secondary); line-height: 1.5;
+}
+.stat-card__source {
+  font-family: var(--font-ui); font-size: 0.75rem;
+  color: var(--pd-secondary); margin-top: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ============ TIMELINE ============ */
+.timeline-section {
+  max-width: var(--max-text); margin: 3rem auto; padding: 0 2rem;
+}
+.timeline-section__title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700;
+  margin-bottom: 2rem; color: var(--pd-body);
+}
+.timeline { position: relative; padding-left: 2.25rem; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 6px; background: var(--pd-blue); opacity: 0.3;
+}
+.timeline__item {
+  position: relative; margin-bottom: 2rem; padding-bottom: 2rem;
+  border-bottom: 1px solid var(--pd-light-bg);
+}
+.timeline__item:last-child { border-bottom: none; margin-bottom: 0; }
+.timeline__dot {
+  position: absolute; left: -2.65rem; top: 0.2rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--pd-blue); border: 2px solid var(--pd-white);
+}
+.timeline__year {
+  font-family: var(--font-ui); font-size: 1rem;
+  font-weight: 900; color: var(--pd-blue);
+  letter-spacing: 0.03em; margin-bottom: 0.25rem;
+}
+.timeline__text {
+  font-family: var(--font-ui); font-size: 1.15rem; font-weight: 900;
+  color: var(--pd-secondary); line-height: 1.55;
+}
+
+/* ============ DARK SECTION ============ */
+.dark-section {
+  background: var(--pd-dark-bg); color: var(--pd-white);
+  padding: 4rem 2rem; margin: 2.5rem 0;
+}
+.dark-section .text-inner { max-width: var(--max-text); margin: 0 auto; }
+.dark-section p {
+  color: rgba(255,255,255,0.75); margin-bottom: 1.4rem;
+  font-size: 1.3rem; line-height: 1.6;
+}
+.dark-section .section-header__title { color: var(--pd-white); }
+.dark-section .pullquote__text { color: rgba(255,255,255,0.9); }
+.dark-section .pullquote__attr { color: rgba(255,255,255,0.5); }
+.dark-section .pullquote__inner { border-left-color: var(--pd-blue); }
+
+/* ============ CREDIT / PARTNERSHIP BLOCK ============ */
+.credit-block {
+  max-width: var(--max-wide);
+  margin: 2.5rem auto;
+  padding: 0 2rem;
+}
+.credit-block__inner {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 3rem;
+  background: #EDF2F9;
+  border-left: 5px solid #1B2A4A;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.credit-block__inner::before {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 200px;
+  background: linear-gradient(135deg, transparent 40%, rgba(27,42,74,0.05) 100%);
+  pointer-events: none;
+}
+.credit-block__logo { flex-shrink: 0; }
+.credit-block__logo img { width: 200px; height: auto; }
+.credit-block__body { position: relative; z-index: 1; }
+.credit-block__label {
+  font-family: var(--font-ui);
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #1B2A4A; margin-bottom: 0.5rem;
+}
+.credit-block__text {
+  font-family: var(--font-body);
+  font-size: 0.95rem; font-style: normal;
+  color: #333333; line-height: 1.55; margin-bottom: 0.75rem;
+}
+.credit-block__link {
+  font-family: var(--font-ui);
+  font-size: 0.78rem; font-weight: 600;
+  color: #E8448A; text-decoration: none;
+  letter-spacing: 0.03em; transition: color 0.2s;
+}
+.credit-block__link:hover { color: #f472b6; text-decoration: none; }
+.credit-block__link svg {
+  width: 12px; height: 12px;
+  vertical-align: -1px; margin-left: 0.3em;
+  stroke: currentColor; fill: none; stroke-width: 2;
+}
+@media (max-width: 600px) {
+  .credit-block__inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+  .credit-block__logo img { width: 160px; }
+}
+
+/* ============ AUTHOR BOX ============ */
+.author-box {
+  max-width: var(--max-text);
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem;
+}
+.author-box__inner {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 2rem;
+  border-top: 1px solid var(--pd-border);
+  border-bottom: 1px solid var(--pd-border);
+}
+.author-box__photo {
+  flex-shrink: 0;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.author-box__photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.author-box__label {
+  font-family: var(--font-ui);
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--pd-secondary);
+  margin-bottom: 0.25rem;
+}
+.author-box__name {
+  font-family: var(--font-headline);
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--pd-body);
+  margin-bottom: 0.5rem;
+}
+.author-box__name a {
+  color: var(--pd-body);
+  text-decoration: none;
+}
+.author-box__name a:hover { color: var(--pd-blue); }
+.author-box__bio {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--pd-secondary);
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  .author-box__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+/* ============ DONATE PARALLAX ============ */
+.donate-banner {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.donate-banner__bg {
+  position: absolute; inset: 0; z-index: 1;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.donate-banner__overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: rgba(17, 17, 17, 0.7);
+}
+.donate-banner__content {
+  position: relative; z-index: 3;
+  max-width: 620px;
+  padding: 4rem 2rem;
+}
+.donate-banner__label {
+  font-family: var(--font-ui);
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--pd-orange);
+  margin-bottom: 1rem;
+}
+.donate-banner__title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700; line-height: 1.2;
+  color: var(--pd-white);
+  margin-bottom: 1.25rem;
+}
+.donate-banner__text {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+.donate-banner__cta {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.9rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--pd-orange); color: var(--pd-white);
+  padding: 0.85rem 2.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+.donate-banner__cta:hover { opacity: 0.9; text-decoration: none; }
+@media (max-width: 600px) {
+  .donate-banner { min-height: 360px; }
+  .donate-banner__bg { background-attachment: scroll; }
+  .donate-banner__content { padding: 3rem 1.25rem; }
+}
+
+/* ============ FOOTER ============ */
+.article-footer {
+  background: var(--pd-dark-bg); padding: 3.5rem 2rem; text-align: center;
+}
+.article-footer__logo { margin-bottom: 1.25rem; }
+.article-footer__logo img { height: 40px; width: auto; }
+.article-footer__note {
+  font-family: var(--font-ui); font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 480px; margin: 0 auto 1.5rem; line-height: 1.55;
+}
+.article-footer__cta {
+  display: inline-block; font-family: var(--font-ui);
+  font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--pd-orange); color: var(--pd-white);
+  padding: 0.75rem 2rem; text-decoration: none;
+  margin-bottom: 2rem; transition: opacity 0.2s;
+}
+.article-footer__cta:hover { opacity: 0.9; text-decoration: none; }
+.article-footer__credits {
+  font-family: var(--font-ui); font-size: 0.72rem;
+  color: rgba(255,255,255,0.3); margin-bottom: 0.5rem;
+}
+.article-footer__links {
+  font-family: var(--font-ui); font-size: 0.7rem;
+  color: rgba(255,255,255,0.25);
+}
+.article-footer__links a {
+  color: rgba(255,255,255,0.4); margin: 0 0.5rem;
+}
+
+/* ============ SERIES NAV ============ */
+.series-nav {
+  max-width: var(--max-text);
+  margin: 0 auto;
+  padding: 2rem 2rem 0;
+}
+.series-nav__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--pd-border);
+}
+.series-nav__link {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pd-blue);
+  text-decoration: none;
+}
+.series-nav__link:hover { text-decoration: underline; }
+.series-nav__link--disabled {
+  color: var(--pd-secondary);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ============ CHART ============ */
+.chart-section {
+  max-width: var(--max-wide); margin: 3rem auto; padding: 0 2rem;
+}
+.chart-wrap {
+  background: var(--pd-white);
+  border: 1px solid var(--pd-border); padding: 2.5rem;
+}
+.chart-wrap__title {
+  font-family: var(--font-headline);
+  font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 0.35rem; color: var(--pd-body);
+}
+.chart-wrap__subtitle {
+  font-family: var(--font-ui); font-size: 0.8rem;
+  color: var(--pd-secondary); margin-bottom: 2rem;
+}
+.chart-bars { display: flex; flex-direction: column; gap: 1.25rem; }
+.chart-bar {
+  display: grid;
+  grid-template-columns: 200px 1fr 60px;
+  gap: 1rem; align-items: center;
+}
+.chart-bar__label {
+  font-family: var(--font-ui); font-size: 0.82rem;
+  color: var(--pd-secondary); text-align: right;
+}
+.chart-bar__track {
+  height: 28px; background: var(--pd-light-bg);
+  position: relative; overflow: hidden;
+}
+.chart-bar__fill {
+  height: 100%; width: 0%;
+  transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.chart-bar__fill--danger { background: var(--pd-red); }
+.chart-bar__fill--warning { background: var(--pd-orange); }
+.chart-bar__fill--caution { background: var(--pd-blue); }
+.chart-bar__fill--success { background: #22a355; }
+.chart-bar__value {
+  font-family: var(--font-ui); font-size: 0.85rem;
+  font-weight: 700; color: var(--pd-body);
+}
+.chart-source {
+  font-family: var(--font-ui); font-size: 0.65rem;
+  color: var(--pd-secondary); margin-top: 1.5rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+@media (max-width: 600px) {
+  .chart-bar { grid-template-columns: 1fr; gap: 0.25rem; }
+  .chart-bar__label { text-align: left; }
+}
+
+/* ============ PART 3 ADDITIONS ============ */
+/* Warm accent pulled from the Ro Ore illustration (roof panel) */
+:root { --p3-ember: #B8431F; --p3-ember-light: #FBEFE8; }
+
+.hero__illustration img { object-position: center center; opacity: 0.9; }
+
+/* Four-panel strip: each panel of the illustration links to that worker's section */
+.panel-strip { max-width: var(--max-wide); margin: 3rem auto 1rem; padding: 0 2rem; }
+.panel-strip__grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem;
+}
+.panel-strip__item { display: block; color: var(--pd-body); text-decoration: none; }
+.panel-strip__item:hover { text-decoration: none; }
+.panel-strip__img { aspect-ratio: 9 / 20; overflow: hidden; background: var(--pd-dark-bg); }
+.panel-strip__img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s ease;
+}
+.panel-strip__item:hover .panel-strip__img img { transform: scale(1.04); }
+.panel-strip__name {
+  font-family: var(--font-headline); font-weight: 700; font-size: 1rem;
+  margin-top: 0.6rem; line-height: 1.25;
+}
+.panel-strip__meta {
+  font-family: var(--font-ui); font-size: 0.78rem; color: var(--pd-secondary); margin-top: 0.15rem;
+}
+.panel-strip__caption {
+  font-family: var(--font-ui); font-size: 0.78rem; font-style: italic;
+  color: var(--pd-secondary); margin-top: 1.25rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pd-border); line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .panel-strip__grid { grid-template-columns: repeat(2, 1fr); gap: 1rem 0.6rem; }
+  .panel-strip__img { aspect-ratio: 3 / 4; }
+}
+
+/* Worker profile card: illustration panel + key facts from the record */
+.profile { max-width: var(--max-wide); margin: 1rem auto 0; padding: 0 2rem; scroll-margin-top: 4rem; }
+.profile__inner {
+  display: grid; grid-template-columns: 240px 1fr;
+  background: var(--p3-ember-light); border-top: 4px solid var(--p3-ember);
+  border-radius: 0 0 8px 8px; overflow: hidden;
+}
+.profile__img { background: var(--pd-dark-bg); }
+.profile__img img { width: 100%; height: 100%; object-fit: cover; display: block; max-height: 460px; }
+.profile__body { padding: 2rem 2.25rem; }
+.profile__kicker {
+  font-family: var(--font-ui); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--p3-ember); margin-bottom: 0.4rem;
+}
+.profile__name {
+  font-family: var(--font-headline); font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 700; line-height: 1.15; color: var(--pd-body); margin-bottom: 0.3rem;
+}
+.profile__summary {
+  font-family: var(--font-body); font-size: 1.05rem; color: var(--pd-secondary);
+  line-height: 1.5; margin-bottom: 1.4rem;
+}
+.profile__facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem 1.5rem; margin: 0;
+}
+.profile__fact dt {
+  font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--pd-secondary);
+}
+.profile__fact dd {
+  font-family: var(--font-headline); font-size: 1.05rem; font-weight: 600;
+  color: var(--pd-body); margin: 0.15rem 0 0; line-height: 1.35;
+}
+.profile__fact dd.big { font-size: 1.6rem; font-weight: 700; color: var(--p3-ember); }
+@media (max-width: 700px) {
+  .profile { padding: 0 1.25rem; }
+  .profile__inner { grid-template-columns: 1fr; }
+  .profile__img img { max-height: 260px; object-position: center 30%; }
+  .profile__body { padding: 1.5rem; }
+}
+
+/* Inline photo, narrower than full width (portrait photos) */
+.photo-inline { max-width: 560px; margin: 2.5rem auto; padding: 0 2rem; }
+.photo-inline img { width: 100%; display: block; }
+.photo-inline figcaption, .photo-full figcaption {
+  padding: 0.75rem 0; color: var(--pd-secondary); font-family: var(--font-ui);
+  font-size: 0.78rem; font-style: italic; border-bottom: 1px solid var(--pd-border); line-height: 1.5;
+}
+.photo-full figcaption { padding: 0.75rem 2rem; }
+
+/* EMS log entries inside the dark section */
+.ems-entry {
+  border-left: 3px solid var(--pd-orange);
+  padding: 0.25rem 0 0.25rem 1.25rem; margin: 0 0 1.4rem;
+}
+.ems-entry__tag {
+  display: inline-block; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--pd-dark-bg);
+  background: var(--pd-orange); padding: 0.2em 0.55em; border-radius: 3px; margin-bottom: 0.5rem;
+}
+.dark-section .ems-entry p { margin-bottom: 0; color: rgba(255,255,255,0.88); }
+.dark-section .stat-card { background: transparent; border-color: rgba(255,255,255,0.2); border-top-color: var(--pd-orange); }
+.dark-section .stat-card__number { color: var(--pd-orange); }
+.dark-section .stat-card__label, .dark-section .stat-card__source { color: rgba(255,255,255,0.7); }
+.dark-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 2rem 0 2.5rem; }
+.dark-section a { color: #7dbbe8; }
+
+/* Penalty chart uses ember fill */
+.chart-bar__fill--ember { background: var(--p3-ember); }
+.chart-bar { grid-template-columns: 230px 1fr 80px; }
+.chart-note { font-family: var(--font-ui); font-size: 0.8rem; color: var(--pd-secondary); margin-top: 1rem; line-height: 1.5; }
+/* ============ ANIMATIONS ============ */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(7px); }
+}
+
+@media (max-width: 600px) {
+  .hero__content { padding: 3rem 1.25rem 2rem; }
+  .text-section { padding: 2rem 1.25rem; }
+  .stat-band { padding: 3rem 1.25rem; }
+  .pullquote { float: none; width: 100%; margin: 1.5rem 0; }
+  .pullquote__inner { padding-left: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="sticky-nav" id="stickyNav">
+  <span class="sticky-nav__logo">
+    <img src="https://planetdetroit.org/wp-content/uploads/2024/07/cropped-PlanetDetroitLogo-WhiteText-2.png" alt="Planet Detroit">
+  </span>
+  <span class="sticky-nav__title">Heat &amp; Harm · Part 3</span>
+  <span class="sticky-nav__series"><a href="../">All stories in this series</a></span>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero__illustration">
+    <img src="hero.jpg" alt="Illustration in four panels: an attic with an open hatch, a family silhouetted on a road beside a farm field with a crate of eggplants, a roofer’s nail gun on hot shingles, and a restaurant kitchen with a steaming pot, an apron and a thermometer.">
+  </div>
+  <div class="hero__gradient"></div>
+  <div class="hero__content">
+    <div class="hero__logo">
+      <img src="https://planetdetroit.org/wp-content/uploads/2024/07/cropped-PlanetDetroitLogo-WhiteText-2.png" alt="Planet Detroit">
+    </div>
+    <div class="hero__label">Deep Dive / Investigation · Part 3</div>
+    <h1 class="hero__title">A hot attic, farm field, kitchen, roof: How Michigan workplace heat turns deadly</h1>
+    <p class="hero__deck">‘There are a lot of people who, out of fear of losing their jobs, don’t speak up’: Michigan’s workplace heat toll</p>
+    <div class="hero__meta">
+      <span>By <a href="https://planetdetroit.org/author/isabelle-tavares/">Isabelle Tavares</a></span>
+      <span>December 2026</span>
+      <span>17 min read</span>
+    </div>
+  </div>
+  <div class="hero__scroll-cue">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </div>
+</header>
+
+<!-- ===== ARTICLE ===== -->
+<article class="article">
+
+  <div class="text-section text-section--drop-cap reveal">
+    <p>Rodrigo Rios Hernandez arrived in Michigan on a Sunday in July 2020. He went to Walmart to buy groceries for the week ahead of his new job on a vegetable farm in Hartford.</p>
+    <p>Back home in Barranca Larga, Mexico – a rural, mountainous Oaxacan town with about 500 residents, a bright yellow church, and sweeping vistas framed by towering cactuses and pink bougainvillea – the economy was at a standstill due to the COVID-19 pandemic.</p>
+    <p>Towering above his friends and family, his family joked that Hernandez was 9 feet tall, earning him the nickname “el chiquilín,” or “the little guy.” He dreamed of becoming independent, said his brother, Fer Rios Hernandez.</p>
+    <p>Once Hernandez learned of the Michigan farming opportunity through a friend in town, he got his paperwork in order and left.</p>
+  </div>
+
+  <!-- Pulitzer Center / StoryReach credit -->
+  <div class="credit-block reveal">
+    <div class="credit-block__inner">
+      <div class="credit-block__logo">
+        <img src="../storyreach-logo.webp" alt="StoryReach Midwest — Pulitzer Center">
+      </div>
+      <div class="credit-block__body">
+        <p class="credit-block__label">Supported by</p>
+        <p class="credit-block__text">This story was produced as part of the Pulitzer Center’s StoryReach U.S. Fellowship.</p>
+        <a href="https://pulitzercenter.org/journalism/initiatives/storyreach-us/storyreach-us-fellows" class="credit-block__link" target="_blank" rel="noopener">Learn about StoryReach Fellows <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile reveal" id="hernandez">
+    <div class="profile__inner">
+      <div class="profile__img"><img src="panel-hernandez.jpg" alt="Illustration panel: a family silhouetted on a road beside a farm field under bougainvillea, above a crate of eggplants."></div>
+      <div class="profile__body">
+        <p class="profile__kicker">Farm field · Hartford</p>
+        <h2 class="profile__name">Rodrigo Rios Hernandez</h2>
+        <p class="profile__summary">Temporary agricultural worker on an H-2A visa, staking eggplant at Kuehnle Farms.</p>
+        <dl class="profile__facts">
+          <div class="profile__fact"><dt>Age</dt><dd>20</dd></div>
+          <div class="profile__fact"><dt>Died</dt><dd>July 8, 2020</dd></div>
+          <div class="profile__fact"><dt>Heat index that day</dt><dd>87.1–91.8°F</dd></div>
+          <div class="profile__fact"><dt>Body temperature</dt><dd class="big">107.7°F</dd></div>
+          <div class="profile__fact"><dt>MIOSHA penalty</dt><dd>$500, for failing to record the death; no heat violation found</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-section reveal">
+    <p>On Monday, July 6, Hernandez and a group of other temporary agricultural workers with H-2A visas received training through a combination of Spanish-language videos and presentations with a prerecorded Spanish voice script, according to a Michigan Occupational Safety and Health Administration document. The training covered heat-related illnesses and prevention, and what to do in an emergency.</p>
+    <p>“On Tuesday afternoon, I sent him a message asking how he was, and he told me that the work was a little tough, but they were getting by,” Fer said in Spanish.</p>
+    <p>The dry bulb temperature ranged from 82 to 88 degrees Fahrenheit between 8:15 a.m. and 4:15 p.m. on Tuesday, July 7, 2020 at the nearby South Haven Regional Airport, according to historical weather data from the National Oceanic &amp; Atmospheric Administration.</p>
+    <p>The heat index – a measure of what the temperature feels like based on the actual air temperature and relative humidity – ranged from 87.1 to 91.8 degrees from 8 a.m. to 4 p.m.</p>
+    <p>A heat index of 87.1 degrees presents hazardous conditions for workers, according to the OSHA-NIOSH Heat Safety Tool <a href="https://www.cdc.gov/niosh/heat-stress/communication-resources/app.html" target="_blank" rel="noopener">application</a>.</p>
+    <p>Hernandez was working from a wagon being pulled through the field by a tractor, switching off with another employee to insert a stake in the ground for eggplant growth while the other employee pounded it in, according to the MIOSHA document.</p>
+    <p>Hernandez was “hot and tired and wanted to go back to the camp housing,” according to the MIOSHA field narrative document, which redacted his name. He “was able to get into the vehicle but needed to be carried out of the van when it arrived at the housing unit,” the narrative said.</p>
+    <p>Hernandez was placed in the shade, and given water, wet towels, and a fan. Later, other workers checked on him, and a 911 call was made. Hernandez was taken by ambulance to a hospital.</p>
+    <p>On Wednesday afternoon, Fer said he received a call informing him that Hernandez was hospitalized “in really bad shape,” and there was nothing more they could do.</p>
+    <p>At 20 years old, Hernandez suffered heat stroke and complications from COVID-19 when he died July 8, 2020.</p>
+    <p>His internal body temperature reached 107.7 degrees, according to the Berrien County death certificate from Berrien County, which listed hyperthermia as the cause of death, and environmental exposure to heat as the manner of death. No autopsy was performed.</p>
+    <div class="pullquote">
+      <div class="pullquote__inner">
+        <p class="pullquote__text">“It was devastating. It all happened really fast. It’s not something I’d wish on anyone.”</p>
+        <p class="pullquote__attr">— Fer Rios Hernandez, Rodrigo’s brother</p>
+      </div>
+    </div>
+    <p>“It was devastating,” Fer said. “It all happened really fast. It’s not something I’d wish on anyone.”</p>
+    <p>Hernandez’s employer, Kuehnle Farms, is a family owned and operated farm that has been in business for over 40 years and grows and packages a variety of squash, eggplant, and green peppers. The farm employs seasonal agricultural workers, and from 2016 to 2020, supplemented its labor needs through the H-2A program, according to the MIOSHA field narrative.</p>
+    <p>MIOSHA issued Kuehnle Farms a $500 fine for failure to record the fatality on a MIOSHA log or enter an incident report within seven calendar days of the employer being informed of the death.</p>
+    <p>MIOSHA did not identify a heat-related violation. Kuehnle Farms provided training that covered heat-related illnesses and prevention, according to the agency. Employees had access to drinking water, and each tractor-trailer assigned to a work crew was equipped with a 5-gallon, Igloo-style water cooler and disposable cups. Employees rotated between tasks that were more and less physically demanding.</p>
+    <p>The farm’s owner, Kurt Kuehnle, told Planet Detroit to call back, and did not respond to further requests for comment on Hernandez’s death.</p>
+    <p>Before Hernandez’s death, MIOSHA had never conducted an inspection at Kuehnle Farms, according to the document.</p>
+  </div>
+
+  <figure class="photo-inline reveal">
+    <img src="rodrigo-and-fer.jpg" alt="Two young men stand side by side smiling in a shop, one in a blue T-shirt giving a thumbs-up, the other in a straw cowboy hat. White text over the photo reads “Descansa en paz hermanito.”">
+    <figcaption>Rodrigo Rios Hernandez, left, and his brother, Fer Rios Hernandez, who wrote “Rest in peace little brother” over the photo in a Facebook post. Photo courtesy of Fer Rios Hernandez.</figcaption>
+  </figure>
+
+  <div class="text-section reveal">
+    <p>Fer said after the news, the family was “adrift” for months, not knowing what was going to become of them. Due to the pandemic, it was difficult to transport Hernandez’s body back to Mexico. His family received it a month later and buried him.</p>
+    <p>“That’s all we have left of him,” he said.</p>
+    <p>“He was very friendly, he didn’t like to start trouble or disrespect people — on the contrary, he was always calm,” Fer said. “From the time he was a child until he moved, he made so many friends, and after he passed away, many people came to see us.”</p>
+    <p>Fer worked in California’s agricultural fields for six years, he said. Farm supervisors should be trained in first aid and in recognizing when someone isn't feeling well, he said.</p>
+    <div class="pullquote pullquote--left">
+      <div class="pullquote__inner">
+        <p class="pullquote__text">“There are a lot of people who, out of fear of losing their jobs, don’t speak up.”</p>
+        <p class="pullquote__attr">— Fer Rios Hernandez</p>
+      </div>
+    </div>
+    <p>“There are a lot of people who, out of fear of losing their jobs, don’t speak up,” he said. “Maybe my brother went through that. I know he’s not the only person, nor will he be the last who, unfortunately, will go through this in the agricultural fields in the United States,” Fer said.</p>
+  </div>
+
+  <div class="section-header reveal">
+    <div class="section-header__rule"></div>
+    <h2 class="section-header__title">‘If you're not looking for heat, we may miss it’</h2>
+  </div>
+
+  <div class="text-section reveal">
+    <p>Laurel Harduar Morano tries to count all work-related fatalities, injuries, and illnesses in Michigan, and make sure future accidents don’t occur.</p>
+    <p>She carries out this research as an associate professor in the division of occupational and environmental medicine at Michigan State University, and with the college’s Michigan Fatality Assessment and Control Evaluation program, or MIFACE.</p>
+    <p>Harduar Morano combs through data sets and documents from a web of sources: death certificates, medical examiner reports, police and fire departments, emergency medical services records and ambulance calls, and news articles to track workplace incidents.</p>
+    <p>As a bona fide agent, a representative who is legally authorized to act for the Michigan Department of Health &amp; Human Services and MIOSHA, she receives fatality reports from hospitals and emergency departments that are required to be sent within eight hours.</p>
+  </div>
+
+  <figure class="photo-full reveal">
+    <img src="harduar-morano.jpg" alt="Laurel Harduar Morano speaks while seated at her desk between computer monitors, a whiteboard behind her.">
+    <figcaption>Laurel Harduar Morano, a researcher and associate professor at Michigan State University, explains how she tracks occupational injuries, illnesses, and fatalities in Michigan. Photo by Isabelle Tavares/Planet Detroit.</figcaption>
+  </figure>
+
+  <div class="text-section reveal">
+    <p>Since 2001, MIFACE has documented 14 workers in Michigan who died from environmental heat, plus two more cases where heat likely contributed to a death, but wasn’t related to the thermoregulatory system, Harduar Morano said.</p>
+    <p>One case involves <a href="https://oem.msu.edu/images/MIFACE_Constr_Div/Case428.pdf" target="_blank" rel="noopener">a 55-year-old dairy farmer</a> who, in 2016, drowned in a liquid manure pit after losing consciousness during a heat index day of 95 to 105 degrees.</p>
+    <p>MIOSHA does not count this as a heat death, as the autopsy was not conclusive that the cause of death was heat-related, agency spokesperson Mike Krafcik said in an email.</p>
+    <p>Harduar Morano said that while the dairy farmer’s official cause of death was drowning, the heat may have caused dizziness.</p>
+    <p>In a second case from July 2005, <a href="https://oem.msu.edu/images/MIFACE_Constr_Div/Case%2095v1.pdf" target="_blank" rel="noopener">a 41-year-old roofing</a> foreman, slid 20 feet on a dewy roof and fell 40 feet to the ground after telling coworkers he felt hot.</p>
+    <p>“When it’s hot outside, people are cognitively impaired. They’re dizzy,” Harduar Morano said.</p>
+  </div>
+
+  <div class="stat-band reveal">
+    <div class="stat-band__inner">
+      <div class="stat-card">
+        <div class="stat-card__number">14</div>
+        <div class="stat-card__label">Michigan workers MIFACE has documented dying from environmental heat since 2001 — plus two more cases where heat likely contributed</div>
+        <div class="stat-card__source">MSU / MIFACE</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__number">~30%</div>
+        <div class="stat-card__label">Share of work-related deaths missing the “injury at work” checkbox on death certificates</div>
+        <div class="stat-card__source">Laurel Harduar Morano, MSU</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__number">8 hrs</div>
+        <div class="stat-card__label">Deadline for hospitals and emergency departments to send fatality reports</div>
+        <div class="stat-card__source">Laurel Harduar Morano, MSU</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-section reveal">
+    <p>The gap between how Harduar Morano and the state identify heat deaths comes from how cases are labeled, Harduar Morano said. Heat deaths that show up on paper as heart attacks or cardiac arrest, or as “contributing” rather than primary causes, never make it into official heat statistics, she said.</p>
+    <p>“When you have heat stroke or a severe heat-related injury, there are a lot of things that are happening in the body,” Harduar Morano said.</p>
+    <p>This could include heart conditions, multiple organ failure, or kidney disease, she said.</p>
+    <div class="pullquote">
+      <div class="pullquote__inner">
+        <p class="pullquote__text">“If you're not looking for heat, we may miss it.”</p>
+        <p class="pullquote__attr">— Laurel Harduar Morano, Michigan State University</p>
+      </div>
+    </div>
+    <p>“If you're not looking for heat, we may miss it,” Harduar Morano said.</p>
+    <p>About 30% of work-related deaths are missing the “injury at work” checkbox on death certificates, even though they are work-related, she said.</p>
+    <p>Krafcik said MIOSHA primarily uses the cause of death listed on the death certificate or in the autopsy to determine the cause of death.</p>
+    <p>Emergency department data is a significant source of data for Harduar Morano, but she told Planet Detroit she worries about who might be missing from the medical system.</p>
+    <p>“You talk about individuals whose immigration status is a concern, or more vulnerable individuals who don’t have health insurance, or who have a really high premium,” she said. “Where are they going?</p>
+    <p>“There's a sentiment that people choose the job that they're in, and I think that's a really terrible way to think about it,” she said. “You may love the job that you're in, but that doesn't mean that you need to wake up and take this risk every day. If it can be done safer, let's make it safer.”</p>
+    <p>A person may not have a choice, she said. In that case, Harduar Morano said it’s important for society to think about all workers having a right to a safe work environment.</p>
+    <p>Planet Detroit traced the stories of Hernandez and three other Michigan workers whose deaths MIOSHA recognizes as heat-related, as the <a href="https://deepdives.planetdetroit.org/heat-and-harm/latino-workers-heat/">state faces hotter weather</a> and the federal government considers the nation’s first-ever <a href="https://deepdives.planetdetroit.org/heat-and-harm/osha/">workplace heat rule</a>.</p>
+  </div>
+
+  <!-- Four panels of the illustration, one per worker; each links to that worker's section -->
+  <nav class="panel-strip reveal" aria-label="The four workers">
+    <div class="panel-strip__grid">
+      <a class="panel-strip__item" href="#love">
+        <div class="panel-strip__img"><img src="panel-love.jpg" alt="Illustration panel: an attic with ductwork and an open hatch."></div>
+        <p class="panel-strip__name">Wayne Love</p>
+        <p class="panel-strip__meta">Attic · Troy · 2024</p>
+      </a>
+      <a class="panel-strip__item" href="#hernandez">
+        <div class="panel-strip__img"><img src="panel-hernandez.jpg" alt="Illustration panel: a family silhouetted on a road beside a farm field, above a crate of eggplants."></div>
+        <p class="panel-strip__name">Rodrigo Rios Hernandez</p>
+        <p class="panel-strip__meta">Farm field · Hartford · 2020</p>
+      </a>
+      <a class="panel-strip__item" href="#lowe">
+        <div class="panel-strip__img"><img src="panel-lowe.jpg" alt="Illustration panel: a roofer’s boot, bucket and nail gun on red shingles."></div>
+        <p class="panel-strip__name">William Lee Lowe</p>
+        <p class="panel-strip__meta">Roof · Ann Arbor · 2016</p>
+      </a>
+      <a class="panel-strip__item" href="#carrier">
+        <div class="panel-strip__img"><img src="panel-carrier.jpg" alt="Illustration panel: a kitchen with a steaming pot, an apron and a thermometer."></div>
+        <p class="panel-strip__name">Clark Carrier Jr.</p>
+        <p class="panel-strip__meta">Kitchen · Highland Township · 2011</p>
+      </a>
+    </div>
+    <p class="panel-strip__caption">From left to right: Wayne Love, Rodrigo Rios Hernandez, William Lee Lowe, Clark Carrier Jr. The deaths of these four workers are recognized by the Michigan Occupational Safety and Health Administration as workplace heat-related death. Michigan State University researchers count 14 deaths. Illustration by Ro Ore.</p>
+  </nav>
+
+  <!-- ===== WAYNE LOVE ===== -->
+  <div class="section-header reveal">
+    <div class="section-header__rule"></div>
+    <h2 class="section-header__title">Wayne Love</h2>
+  </div>
+
+  <div class="profile reveal" id="love">
+    <div class="profile__inner">
+      <div class="profile__img"><img src="panel-love.jpg" alt="Illustration panel: an attic with ductwork and an open hatch."></div>
+      <div class="profile__body">
+        <p class="profile__kicker">Attic · Troy</p>
+        <p class="profile__name">Wayne Love</p>
+        <p class="profile__summary">HVAC contractor with 12 years of experience, installing a residential air conditioning system as a subcontractor with Platinum Duct L.L.C.</p>
+        <dl class="profile__facts">
+          <div class="profile__fact"><dt>Age</dt><dd>37</dd></div>
+          <div class="profile__fact"><dt>Died</dt><dd>May 26, 2024</dd></div>
+          <div class="profile__fact"><dt>Attic temperature</dt><dd>110°F</dd></div>
+          <div class="profile__fact"><dt>Body temperature</dt><dd class="big">107°F</dd></div>
+          <div class="profile__fact"><dt>MIOSHA penalty</dt><dd>$21,200 across six citations</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-section reveal">
+    <p>On May 21, 2024, Wayne Love was exiting an attic in Troy after performing HVAC work when he suffered a seizure due to heat stroke.</p>
+    <p>The temperature in the attic where Love, a 37-year-old Black male, was working to install a residential air conditioning system, was 110 degrees, according to a MIOSHA field narrative document acquired via the Freedom of Information Act.</p>
+    <p>Love and another worker performed HVAC prep work in the attic with high temperatures from 10 a.m. until about 3 p.m., according to the field narrative. Love would cut four holes, come down for a break, and cut four more holes, the employee said in the field narrative. When he didn’t return after a while, the employee went looking for Love.</p>
+    <p>Love was found in the hatch, a 1-foot-by-2-foot area that leads to the attic, according to the field narrative.</p>
+    <p>He was taken to Corewell Health Beaumont Hospital in Troy, and died on May 26, 2024, according to the Oakland County Medical Examiner. The cause of death was heat stroke with a contributory cause of epileptic seizure disorder, and the manner accidental.</p>
+    <p>His internal body temperature was 107 degrees, the medical examiner’s report said.</p>
+    <p>A second employee was hospitalized for heat-related symptoms, <a href="https://www.osha.gov/ords/imis/establishment.inspection_detail?id=1750189.015" target="_blank" rel="noopener">according to</a> OSHA documents.</p>
+    <p>The outside temperature on May 21 was 63 to 79 degrees when Love was working, with 81% humidity that fell to 61% as the day progressed. No heat warning or heat advisory was issued on this day, according to MIOSHA.</p>
+    <p>Three workers, including Love, were onsite. The installation was a two-person job, with one person in the attic and one downstairs. Love, a subcontractor with Platinum Duct L.L.C., worked in the attic, where he used a drill and 6-inch hole saw.</p>
+    <p>The company did not have an accident prevention plan, emergency procedure, acclimatization program, or heat-related illness program, and also did not provide employees with heat-related training, according to MIOSHA documents.</p>
+    <p>The employer told MIOSHA they provided water and fans, and said workers can break whenever they want. On heat warning or advisory days, the employer said work would start early and end by noon.</p>
+    <p>Love was an HVAC contractor with 12 years of experience, and knew to take a break when he was feeling hot, the employer told MIOSHA.</p>
+    <p>Love’s employer, Jeff White, has "definitely changed some protocols since,” he told Planet Detroit.</p>
+    <p>“We just didn’t know. There’s a lot of things that will save you in the long run, especially to go through the things that I went through,” he said. “Not only do I lose somebody that I work with, I also lost a dear friend.”</p>
+    <p>White did not respond to further requests for comment.</p>
+    <p>MIOSHA <a href="https://www.osha.gov/ords/imis/establishment.inspection_detail?id=1750189.015" target="_blank" rel="noopener">issued six citations</a> to Platinum Duct L.L.C. totaling $21,200.</p>
+    <p>The penalties were for failure to protect employees from heat related illness, notify MIOSHA within 24 hours of an inpatient hospitalization, notify MIOSHA within eight hours of a work-related death, provide an accident prevention program, and have someone on-site with first aid certification, according to a MIOSHA violation worksheet.</p>
+    <p>Love was a funny, “protective” family man who enjoyed rapping, said his cousin, Jessica Canady.</p>
+    <p>“Everybody knew him,” she said. “I can remember him being very funny, but when he got serious about family, he took it very serious.”</p>
+    <p>Love moved to Michigan over a decade ago for a job offer, she said. Canady said they were making Christmas plans the last time they spoke. The family is from Winter Haven, Florida and is used to heat, she said.</p>
+    <div class="pullquote pullquote--left">
+      <div class="pullquote__inner">
+        <p class="pullquote__text">“To be honest, I didn’t even know it was that serious when it came down to him working in the heat.”</p>
+        <p class="pullquote__attr">— Jessica Canady, Wayne Love’s cousin</p>
+      </div>
+    </div>
+    <p>“To be honest, I didn’t even know it was that serious when it came down to him working in the heat,” she said. “It’s getting hotter and hotter here.”</p>
+  </div>
+
+  <!-- ===== WILLIAM LEE LOWE ===== -->
+  <div class="section-header reveal">
+    <div class="section-header__rule"></div>
+    <h2 class="section-header__title">William Lee Lowe</h2>
+  </div>
+
+  <div class="profile reveal" id="lowe">
+    <div class="profile__inner">
+      <div class="profile__img"><img src="panel-lowe.jpg" alt="Illustration panel: a roofer’s boot, bucket and nail gun on red shingles."></div>
+      <div class="profile__body">
+        <p class="profile__kicker">Roof · Ann Arbor</p>
+        <p class="profile__name">William Lee Lowe</p>
+        <p class="profile__summary">Part of a four-person Arc Roofing Group crew replacing the roof of a three-story apartment building in the Old West Side.</p>
+        <dl class="profile__facts">
+          <div class="profile__fact"><dt>Age</dt><dd>57</dd></div>
+          <div class="profile__fact"><dt>Died</dt><dd>June 27, 2016</dd></div>
+          <div class="profile__fact"><dt>Heat index at noon</dt><dd>109.7°F</dd></div>
+          <div class="profile__fact"><dt>Core body temperature</dt><dd class="big">107°F</dd></div>
+          <div class="profile__fact"><dt>MIOSHA penalty</dt><dd>$700, for reporting failures</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-section reveal">
+    <p>William Lee Lowe was part of a four-person crew tearing off and replacing the roof of a three-story apartment building in Ann Arbor’s Old West Side neighborhood on June 27, 2016. The temperature was 91 degrees at noon, with 71% humidity and a heat index of 109.7 degrees, according to a medical examiner's report.</p>
+    <p>The employer, Arc Roofing Group, provided water and an electrolyte replacement drink at ground level and on the roof, and encouraged the crew to take breaks when necessary and to drink fluids, according to the report.</p>
+    <p>Lowe, a 57-year-old white male, seemed to be struggling with breathing while climbing up and down ladders, his coworkers said in the report. Lowe fell to the roof after ascending the ladder, they said.</p>
+    <p>“The coworker ascended the ladder to check on him. The coworker found the decedent sitting on a bucket breathing heavily and asked if he was ‘okay.’ The decedent didn’t respond to that question, but responded with a statement indicating it was difficult to climb the ladder,” according to a <a href="https://oem.msu.edu/images/MIFACE_Constr_Div/Case423.pdf" target="_blank" rel="noopener">MIFACE report</a>.</p>
+    <p>The crew took a 20-minute lunch break sometime around 11 a.m., the medical examiner's report said.</p>
+    <p>When the workers returned to their jobs, they found Lowe unresponsive on the hot roof. The workers called 911, and a fire department truck responded to the location with a ladder to lift Lowe off the roof, according to the medical examiner's report.</p>
+    <p>Lowe was in pulseless electrical activity cardiac arrest, a condition where electrical activity shows up on a monitor but the heart muscle cannot pump blood or create a pulse, according to the medical examiner report.</p>
+    <p>He was transported to the University of Michigan Health System emergency department where, an hour later, he was declared dead due to heat stress, with dilated cardiomyopathy as a contributing cause.</p>
+    <p>His core body temperature was measured at 107 degrees.</p>
+    <p>MIOSHA issued Arc Roofing Group fines totaling $700 for failure to report the fatality within eight hours, and failure to notify the department of compliance with the citation. An investigative report is unavailable, as MIOSHA destroys records after five years.</p>
+    <p>The company’s owner, Howard Adkins, did not return Planet Detroit’s multiple requests for comment.</p>
+  </div>
+
+  <!-- ===== CLARK CARRIER JR. ===== -->
+  <div class="section-header reveal">
+    <div class="section-header__rule"></div>
+    <h2 class="section-header__title">Clark Carrier Jr.</h2>
+  </div>
+
+  <div class="profile reveal" id="carrier">
+    <div class="profile__inner">
+      <div class="profile__img"><img src="panel-carrier.jpg" alt="Illustration panel: a kitchen with a steaming pot, an apron and a thermometer."></div>
+      <div class="profile__body">
+        <p class="profile__kicker">Kitchen · Highland Township</p>
+        <p class="profile__name">Clark Carrier Jr.</p>
+        <p class="profile__summary">Prep cook for more than 10 years at Highland House, a family owned restaurant with a kitchen that was not air conditioned.</p>
+        <dl class="profile__facts">
+          <div class="profile__fact"><dt>Age</dt><dd>37</dd></div>
+          <div class="profile__fact"><dt>Died</dt><dd>July 20, 2011</dd></div>
+          <div class="profile__fact"><dt>Kitchen temperature</dt><dd>83°F in the afternoon</dd></div>
+          <div class="profile__fact"><dt>Ambient temperature at death</dt><dd class="big">120°F</dd></div>
+          <div class="profile__fact"><dt>MIOSHA penalty</dt><dd>$2,000, General Duty Clause</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-section reveal">
+    <p>Clark Carrier Jr. started his workday as a restaurant prep cook at 8:50 a.m. on July 20, 2011, where he would chop food, prepare soups and sauces, and bake bread, according to a <a href="https://oem.msu.edu/images/annual_reports/2011MIFACEAnnualReportrev.pdf" target="_blank" rel="noopener">MIFACE report</a>.</p>
+    <p>This was the 37-year-old white male’s work routine for more than 10 years at Highland House, a family owned and operated restaurant in Highland Township, said Elia Nicholas, owner of the restaurant at the time. Elia Nicholas Jr. is the current owner.</p>
+    <p>The kitchen was not air conditioned, but had an air conditioned room where employees could go on break. According to MIFACE, the employer did not establish a break schedule or allow employees to take a break during the lunch hour, therefore not allowing enough recovery time for heat exposure.</p>
+    <p>Carrier was “exposed to radiant heat during the cooking process at the oven and at the simmering pots in prep cook, at the pizza oven, and the oven, fryer, stove, and steam table at the cooking station,” according to MIFACE.</p>
+    <p>In the afternoon, kitchen temperatures reached 83 degrees.</p>
+    <p>Breaks are recommended at this temperature by the American Conference of Governmental Industrial Hygienists. Outdoor temperatures the week prior ranged from 89 to 98 degrees, according to MIFACE.</p>
+    <p>Normally, Carrier would work until 2 p.m. or 4 p.m., depending on the lunch crowd, but that day, Nicholas said Carrier mentioned he felt disoriented and dizzy. He left at 12:20 p.m., according to MIFACE. Carrier, who had diabetes, was picked up because he did not drive, said Nicholas.</p>
+    <p>Carrier’s home didn’t have air conditioning, according to MIFACE. Nicholas learned around 3 p.m. that Carrier died in his “extremely hot” garage, where he was found on the couch in his “man cave,” he said.</p>
+    <p>Carrier’s official cause of death was hypertrophic cardiomegaly due to obesity, with a contributory cause of hyperthermia. According to the autopsy, Carrier was exposed to a high ambient temperature of 120 degrees.</p>
+    <p><a href="https://www.cdc.gov/heat-health/risk-factors/heat-and-chronic-conditions.html" target="_blank" rel="noopener">Obesity</a> heightens the risk of heat stress, as those with the condition tend to retain more body heat. <a href="https://www.cdc.gov/diabetes/articles/managing-diabetes-in-the-heat.html" target="_blank" rel="noopener">Diabetes</a> affects sweat glands, so the body can’t cool as effectively, according to the CDC.</p>
+    <div class="pullquote">
+      <div class="pullquote__inner">
+        <p class="pullquote__text">“It was hotter than hell that day. I've known that guy since he was a little kid.”</p>
+        <p class="pullquote__attr">— Elia Nicholas, former owner of Highland House</p>
+      </div>
+    </div>
+    <p>“It was hotter than hell that day,” Nicholas said. “I've known that guy since he was a little kid. We felt worse than anybody.”</p>
+    <p>Nicholas said the kitchen was equipped with fans, water misting equipment, cooling supplies, and Gatorade.</p>
+    <p>The restaurant did not have a written heat program in 2011, he said. Employees rotated themselves out for breaks, while managers had food safety and CPR-related training. Kitchen employees did not receive heat training, he said.</p>
+    <p>After Carrier’s death, Nicholas said he enacted heat safety practices like cooling jackets, and eventually, a new air-conditioned kitchen when the original building was torn down and a new one was constructed.</p>
+    <p>“But other than that, we didn't do too much because we never had any real problems over there,” Nicholas said.</p>
+    <p>According to MIFACE, neither management nor employees had received training on the signs of symptoms of heat stress, and the employer did not screen employees to identify those employees more susceptible to heat.</p>
+    <p>MIOSHA destroys records after five years, meaning an investigative report is not available.</p>
+    <p>Highland House ultimately faced a $2,000 penalty for violations of the General Duty Clause, which states that an employer must provide a workplace free of hazards that are likely to cause death or serious physical harm.</p>
+    <p>An excessive heat warning was in effect the week that Carrier died, and it was linked to <a href="https://www.clickondetroit.com/news/2011/07/22/at-least-3-metro-detroit-deaths-linked-to-heat-wave/" target="_blank" rel="noopener">two other heat-related deaths</a> across Michigan.</p>
+  </div>
+
+  <!-- Penalty comparison: all four figures come from the copy above -->
+  <div class="chart-section reveal">
+    <div class="chart-wrap">
+      <h3 class="chart-wrap__title">What employers paid after a worker died of heat</h3>
+      <p class="chart-wrap__subtitle">Total MIOSHA penalties in the four deaths</p>
+      <div class="chart-bars">
+        <div class="chart-bar">
+          <span class="chart-bar__label">Platinum Duct L.L.C. (Wayne Love, 2024)</span>
+          <div class="chart-bar__track"><div class="chart-bar__fill chart-bar__fill--ember" data-width="100"></div></div>
+          <span class="chart-bar__value">$21,200</span>
+        </div>
+        <div class="chart-bar">
+          <span class="chart-bar__label">Highland House (Clark Carrier Jr., 2011)</span>
+          <div class="chart-bar__track"><div class="chart-bar__fill chart-bar__fill--ember" data-width="9.43"></div></div>
+          <span class="chart-bar__value">$2,000</span>
+        </div>
+        <div class="chart-bar">
+          <span class="chart-bar__label">Arc Roofing Group (William Lee Lowe, 2016)</span>
+          <div class="chart-bar__track"><div class="chart-bar__fill chart-bar__fill--ember" data-width="3.3"></div></div>
+          <span class="chart-bar__value">$700</span>
+        </div>
+        <div class="chart-bar">
+          <span class="chart-bar__label">Kuehnle Farms (Rodrigo Rios Hernandez, 2020)</span>
+          <div class="chart-bar__track"><div class="chart-bar__fill chart-bar__fill--ember" data-width="2.36"></div></div>
+          <span class="chart-bar__value">$500</span>
+        </div>
+      </div>
+      <p class="chart-note">The Arc Roofing Group and Kuehnle Farms fines were for failing to report or record the death, not for a heat-related violation.</p>
+      <p class="chart-source">Source: MIOSHA documents, MIFACE reports</p>
+    </div>
+  </div>
+
+  <!-- ===== EMS DATA (dark section) ===== -->
+  <section class="dark-section">
+    <div class="text-inner">
+      <h2 class="section-header__title reveal" style="margin-bottom:2rem;">What Detroit ambulance runs show about heat, health</h2>
+      <div class="reveal">
+        <p>Planet Detroit obtained a dataset of 153,352 ambulance runs from the Detroit EMS system covering the months of June through August in 2023, 2024, and 2025 to investigate whether the volume of heat-related calls differs across temperature ranges from 80 degrees to over 90 degrees, and if those calls are more likely to occur at the workplace.</p>
+        <p>The data was obtained from the Detroit East Medical Control Authority, which covers the city of Detroit, Hamtramck, Harper Woods, Highland Park, and the Grosse Pointe communities.</p>
+        <div class="dark-stats">
+          <div class="stat-card">
+            <div class="stat-card__number">153,352</div>
+            <div class="stat-card__label">Detroit-area ambulance runs, June through August of 2023, 2024 and 2025</div>
+            <div class="stat-card__source">Detroit East Medical Control Authority</div>
+          </div>
+        </div>
+        <p>Planet Detroit classified the calls as heat-related if the ambulance run occurred during temperatures above 80 degrees, and as non-heat calls during temperatures under 80 degrees.</p>
+        <p>No significant differences exist between heat and non-heat calls, said Joy Wu, a data science doctoral student at the University of Michigan who analyzed the data.</p>
+        <p>The share of heat-related runs rises with temperature, but whether the share of workplace runs that are heat-related changes with temperature can’t be determined from the sample, she said.</p>
+        <p>MSU researcher Harduar Morano said that even if a worker survives heat stroke, the health consequences of heat on cardiovascular, immune, and brain systems can be long-term. To regulate an overheating body, the heart has to pump out a lot of blood, and kidneys have to filter a lot of work.</p>
+        <p>“That’s where damage can happen,” she said.</p>
+        <p>During a 10-year career as an emergency medical technician in Texas, Dr. Silver Martin, emergency medical services fellow at the Detroit East Medical Control Authority, saw a lot of heat injury, and a lot of it is occupational, she said.</p>
+        <p>“It is related to our roofers and our contractors that are outside all day, our firefighters who are in bunker gear and actively fighting a fire in the middle of a heat wave, and people that are indoors in hot environments that are higher than ambient temperatures,” Martin said.</p>
+        <p>Occupational exposure creates a higher risk of heat — and Detroiters may be more sensitive to growing heat hazards, and less knowledgeable about how to prevent heat-related illness, she said.</p>
+      </div>
+
+      <div class="ems-entry reveal">
+        <span class="ems-entry__tag">July 1, 2025 · 85°F</span>
+        <p>On July 1, 2025, an 85-degree day, a Better Made factory employee who said he was working five 12-hour shifts in a row in a hot environment called EMS for a chief complaint of dizziness before being taken to the hospital, according to the EMS data.</p>
+      </div>
+
+      <div class="reveal">
+        <p>Dizziness is the symptom that most worries Martin, she said.</p>
+        <p>“They're having a racing heart, lightheadedness, and having difficulty concentrating,” Martin said. “They aren't acting like themselves, they can't walk straight. Those are the times that we need to get them to medical care, like, now.”</p>
+      </div>
+
+      <div class="ems-entry reveal">
+        <span class="ems-entry__tag">Aug. 8, 2025 · 86°F</span>
+        <p>The next month, on Aug. 8, 2025, a 27-year-old male U.S. Postal Service employee said that while delivering mail, he felt as if he was going to faint, and was feeling short of breath. Temperatures reached 86 degrees that day, and his skin was warm and dry. He refused further medical treatment, according to the EMS data.</p>
+      </div>
+
+      <div class="reveal">
+        <p>“We used to believe that all people that were having a heat stroke were dry because they lost the ability to sweat, and that's not always the case. People can still be sweaty when they're having heat stroke if they're having those neurologic symptoms that alter mental status and confusion.” Martin said.</p>
+      </div>
+
+      <div class="ems-entry reveal">
+        <span class="ems-entry__tag">June 2, 2023 · 90°F</span>
+        <p>A 19-year-old female vomited three times while working inside of a food truck on June 2, 2023, when the heat hit 90 degrees. She was transported to the hospital.</p>
+      </div>
+
+      <div class="ems-entry reveal">
+        <span class="ems-entry__tag">Aug. 7, 2023 · 75°F</span>
+        <p>A Detroit firefighter was found by EMS drinking water and having water poured all over himself by other employees on Aug. 7, 2023. He was fighting a fire in a hot attic when his heart started racing, vision became blurry, and he became extremely dizzy. He was wearing all of his safety gear. He was transported to the hospital. Temperatures reached 75 degrees that day.</p>
+      </div>
+
+      <div class="ems-entry reveal">
+        <span class="ems-entry__tag">Aug. 24, 2023 · 86°F</span>
+        <p>On Aug. 24, 2023, a 29-year-old male with a chief complaint of heat exhaustion called EMS when, “all of a sudden, I felt really hot and started seeing colors with my vision.”</p>
+      </div>
+
+      <div class="reveal">
+        <p>Temperatures reached 86 degrees that day. He returned from a construction job in Indiana the night before. EMS data said he was transported to the hospital.</p>
+      </div>
+
+      <div class="ems-entry reveal">
+        <span class="ems-entry__tag">June 4, 2024 · 84°F</span>
+        <p>After pouring concrete and doing house repairs outside on June 4, 2024, a 36-year-old male experienced cramping and spasms in his abdomen, back, arms, and legs. The temperature rose to 84 degrees. He went to the hospital.</p>
+      </div>
+
+      <div class="reveal">
+        <p>No one wants to have a heat emergency and leave their coworkers with the workload, Martin said.</p>
+        <p>“Your coworkers are going to be more annoyed with you if you aren't able to work at all because you have to go to the hospital than they will if you sit down for a minute and drink a cold bottle of water,” she said.</p>
+        <p>An employee's ability to work long term and provide for their family will be “significantly impacted” by needing to recover in the hospital for a few days, she said.</p>
+        <p>Martin encourages workers to be proactive.</p>
+        <div class="pullquote" style="float:none;width:100%;margin:2rem 0 1.5rem;">
+          <div class="pullquote__inner">
+            <p class="pullquote__text">“Sitting down and taking a break is work, and it is work that needs to be done if we want to prevent being out of work longer.”</p>
+            <p class="pullquote__attr">— Dr. Silver Martin, Detroit East Medical Control Authority</p>
+          </div>
+        </div>
+        <p>“Sitting down and taking a break is work, and it is work that needs to be done if we want to prevent being out of work longer,” she said.</p>
+      </div>
+    </div>
+  </section>
+
+</article>
+
+<!-- Series navigation -->
+<div class="series-nav">
+  <div class="series-nav__inner">
+    <a href="../osha/" class="series-nav__link">&larr; Part 2: Federal heat regulations on ice</a>
+    <a href="../" class="series-nav__link">All stories &rarr;</a>
+  </div>
+</div>
+
+<div class="author-box reveal">
+  <div class="author-box__inner">
+    <div class="author-box__photo">
+      <img src="https://planetdetroit.org/wp-content/uploads/2025/04/cropped-Planet-Detroit1899-isabelle-80x80.jpeg" alt="Isabelle Tavares">
+    </div>
+    <div class="author-box__text">
+      <p class="author-box__label">About the author</p>
+      <p class="author-box__name"><a href="https://planetdetroit.org/author/isabelle-tavares/">Isabelle Tavares</a></p>
+      <p class="author-box__bio">Isabelle Tavares covers environmental and public health impacts in Southwest Detroit for Planet Detroit with Report for America. Working in text, film and audio, she is a Dominican-American storyteller who is concerned with identity, generational time, and ecology.</p>
+    </div>
+  </div>
+</div>
+
+<section class="donate-banner">
+  <div class="donate-banner__bg" style="background-image:url(hero.jpg)"></div>
+  <div class="donate-banner__overlay"></div>
+  <div class="donate-banner__content">
+    <p class="donate-banner__label">Support Planet Detroit</p>
+    <h2 class="donate-banner__title">Support this journalism</h2>
+    <p class="donate-banner__text">This investigation traces the lives of four Michigan workers killed by workplace heat, and the gaps in how the state counts those deaths.</p>
+    <a href="https://donorbox.org/be-a-planet-detroiter-780440" class="donate-banner__cta" target="_blank" rel="noopener">Donate Now</a>
+  </div>
+</section>
+
+<footer class="article-footer">
+  <div class="article-footer__logo">
+    <img src="https://planetdetroit.org/wp-content/uploads/2024/07/cropped-PlanetDetroitLogo-WhiteText-2.png" alt="Planet Detroit">
+  </div>
+  <p class="article-footer__note">Rooted in Detroit, we're on a mission to drive informed action through community-centered independent environmental and climate journalism by amplifying local voices, holding power accountable, and spotlighting solutions to inspire hope and action across Michigan and the Great Lakes.</p>
+  <p class="article-footer__credits">Reporting: Isabelle Tavares · Illustration: Ro Ore</p>
+  <p class="article-footer__links">
+    <a href="https://planetdetroit.org">planetdetroit.org</a>
+    <a href="https://www.instagram.com/planetdetroitnews/">Instagram</a>
+    <a href="https://www.facebook.com/planetdetroitnews">Facebook</a>
+    <a href="https://bsky.app/profile/planetdetroit.bsky.social">Bluesky</a>
+  </p>
+</footer>
+
+<script>
+const progressBar = document.getElementById('progressBar');
+const stickyNav = document.getElementById('stickyNav');
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrollTop / docHeight) * 100 + '%';
+  stickyNav.classList.toggle('visible', scrollTop > window.innerHeight * 0.8);
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+// Animate chart bars on scroll
+document.querySelectorAll('.chart-section').forEach(function(section) {
+  var animated = false;
+  new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        section.querySelectorAll('.chart-bar__fill').forEach(function(fill) {
+          fill.style.width = fill.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 }).observe(section);
+});
+</script>
+
+</body>
+</html>

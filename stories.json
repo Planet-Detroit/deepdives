@@ -1,5 +1,20 @@
 [
   {
+    "slug": "workplace-heat-deaths",
+    "title": "A hot attic, farm field, kitchen, roof: How Michigan workplace heat turns deadly",
+    "description": "Planet Detroit traced the deaths of four Michigan workers MIOSHA recognizes as heat-related, and the gaps in how the state counts workplace heat deaths.",
+    "author": "isabelle-tavares",
+    "author_name": "Isabelle Tavares",
+    "series": "heat-and-harm",
+    "series_name": "Heat & Harm",
+    "lang": "en",
+    "published": "2026-12-26",
+    "url": "https://deepdives.planetdetroit.org/heat-and-harm/workplace-heat-deaths/",
+    "image_url": "https://deepdives.planetdetroit.org/heat-and-harm/workplace-heat-deaths/website.jpg",
+    "badge_text": "Part 3",
+    "badge_color": "#2982C4"
+  },
+  {
     "slug": "osha",
     "title": "Federal heat regulations on ice: 'The cost of doing nothing'",
     "description": "A federal workplace heat standard meant to protect millions of outdoor workers faces political opposition, while workers continue to suffer preventable injuries and deaths.",
